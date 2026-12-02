@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>岱軒 & 育瑄 婚禮邀請</title>
+<title>軒瑄❤️相印 | Save the Date!</title>
 <meta name="description" content="岱軒 & 育瑄 誠摯邀請您，2027 年 3 月 28 日（日）於孫立人將軍官邸，見證我們的婚禮。">
-<meta property="og:title" content="岱軒 & 育瑄 婚禮邀請">
+<meta property="og:title" content="軒瑄❤️相印 | Save the Date!">
 <meta property="og:description" content="2027.03.28（日）孫立人將軍官邸｜10:30 證婚儀式・12:00 準時開席">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://flowingthursday.github.io/rsvp/">
 <meta property="og:image" content="https://flowingthursday.github.io/rsvp/images/hero.jpg">
-<link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="apple-touch-icon" href="images/favicon.png">
+<link rel="icon" type="image/png" href="images/favicon.png?v=2">
+<link rel="apple-touch-icon" href="images/favicon.png?v=2">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,8 +95,10 @@
   #nav.is-solid { background: rgba(252, 249, 245, .93); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--ink); border-bottom-color: var(--line); }
   .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
   .nav-logo { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: .08em; text-decoration: none; color: inherit; line-height: 1; padding: .5rem 0; }
-  .nav-logo img { display: block; height: 2.4rem; width: auto; transition: filter .35s, opacity .35s; }
-  #nav.is-solid .nav-logo img, #mobile-menu .nav-logo img { filter: brightness(0); opacity: .8; }
+  .nav-logo { display: grid; }
+  .nav-logo img { grid-area: 1 / 1; display: block; height: 2.4rem; width: auto; transition: opacity .35s; }
+  .nav-logo .mark-dark, #nav.is-solid .nav-logo .mark-light { opacity: 0; }
+  #nav.is-solid .nav-logo .mark-dark { opacity: 1; }
   .nav-links { display: none; align-items: center; gap: 2.25rem; }
   @media (min-width: 900px) { .nav-links { display: flex; } #menu-btn { display: none; } }
   .nav-links a { color: inherit; text-decoration: none; font-size: .875rem; letter-spacing: .16em; padding: .75rem 0; position: relative; }
@@ -321,7 +323,7 @@
 <!-- ═══════════ 頂部導航列 ═══════════ -->
 <header id="nav">
   <div class="wrap nav-inner">
-    <a class="nav-logo" href="#top" aria-label="回到頁首"><img src="images/logo-mark.png" alt="" width="374" height="278"></a>
+    <a class="nav-logo" href="#top" aria-label="回到頁首"><img class="mark-light" src="images/logo-mark.png" alt="" width="374" height="278"><img class="mark-dark" src="images/logo-mark-blue.png" alt="" width="374" height="278"></a>
     <nav class="nav-links" aria-label="主選單">
       <a href="#story">我們的故事</a>
       <a href="#gallery">婚紗寫真</a>
@@ -337,7 +339,7 @@
 
 <div id="mobile-menu" hidden>
   <div style="display:flex;justify-content:space-between;align-items:center;height:3rem">
-    <span class="nav-logo"><img src="images/logo-mark.png" alt="軒瑄相印" width="374" height="278"></span>
+    <span class="nav-logo"><img src="images/logo-mark-blue.png" alt="軒瑄相印" width="374" height="278"></span>
     <button id="menu-close" type="button" aria-label="關閉選單" style="width:3rem;height:3rem;margin-right:-.75rem;display:grid;place-items:center;background:none;border:0;color:inherit;cursor:pointer">
       <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 5l16 16M21 5L5 21"/></svg>
     </button>
@@ -548,29 +550,29 @@
 
         <form id="rsvp-form" novalidate>
           <div class="field">
-            <label class="label" for="rsvp-name">賓客姓名<em>必填</em></label>
-            <input class="input" id="rsvp-name" name="name" type="text" autocomplete="name" placeholder="請輸入您的大名" required>
-            <p class="err" id="err-name" hidden>請填寫您的姓名。</p>
+            <label class="label" for="rsvp-name">你的名字<em>必填</em></label>
+            <input class="input" id="rsvp-name" name="name" type="text" autocomplete="name" placeholder="請輸入你的真實姓名" required>
+            <p class="err" id="err-name" hidden>請填寫你的名字。</p>
           </div>
 
           <fieldset class="field">
-            <legend>與新人關係<em>必填</em></legend>
+            <legend>我們的關係<em>必填</em></legend>
             <div class="chips cols-4">
               <label class="chip"><input type="radio" name="relation" id="rel-groom-family" value="男方家人"><span>男方家人</span></label>
               <label class="chip"><input type="radio" name="relation" id="rel-groom-friend" value="男方朋友"><span>男方朋友</span></label>
               <label class="chip"><input type="radio" name="relation" id="rel-bride-family" value="女方家人"><span>女方家人</span></label>
               <label class="chip"><input type="radio" name="relation" id="rel-bride-friend" value="女方朋友"><span>女方朋友</span></label>
             </div>
-            <p class="err" id="err-relation" hidden>請選擇您與新人的關係。</p>
+            <p class="err" id="err-relation" hidden>請選一個最接近的選項。</p>
           </fieldset>
 
           <fieldset class="field">
-            <legend>是否出席<em>必填</em></legend>
+            <legend>你會來參加嗎？<em>必填</em></legend>
             <div class="chips">
               <label class="chip"><input type="radio" name="attend" id="att-yes" value="YES"><span lang="en">YES</span></label>
               <label class="chip"><input type="radio" name="attend" id="att-no" value="NO"><span lang="en">NO</span></label>
             </div>
-            <p class="err" id="err-attend" hidden>請選擇是否出席。</p>
+            <p class="err" id="err-attend" hidden>請選擇 YES 或 NO。</p>
           </fieldset>
 
           <div id="attend-fields">
@@ -582,7 +584,7 @@
                   <input id="rsvp-adults" name="adults" type="number" inputmode="numeric" min="1" max="10" value="1">
                   <button type="button" data-step="1" data-for="rsvp-adults" aria-label="增加出席人數">+</button>
                 </div>
-                <p class="hint">含您本人</p>
+                <p class="hint">含你自己</p>
               </div>
               <div class="field">
                 <label class="label" for="rsvp-chairs">兒童座椅</label>
@@ -596,9 +598,9 @@
             </div>
 
             <fieldset class="field">
-              <legend>飲食需求</legend>
+              <legend>有不吃的嗎？</legend>
               <div class="chips cols-3">
-                <label class="chip"><input type="radio" name="diet" id="diet-none" value="無" checked><span>無</span></label>
+                <label class="chip"><input type="radio" name="diet" id="diet-none" value="沒有" checked><span>沒有</span></label>
                 <label class="chip"><input type="radio" name="diet" id="diet-vegan" value="全素"><span>全素</span></label>
                 <label class="chip"><input type="radio" name="diet" id="diet-nobeef" value="不吃牛"><span>不吃牛</span></label>
               </div>
@@ -682,15 +684,15 @@
 
     // Google 表單串接：每個欄位對應表單題目的 entry 編號。表單的題目或選項若有更動，這裡和網頁上的選項文字要一起改
     googleForm: {
-      action: 'https://docs.google.com/forms/d/e/1FAIpQLSdJjaM525dhw4bGzV2BHam5xKXAH3HOokCh-hAdLk-M4V6b8Q/formResponse',
+      action: 'https://docs.google.com/forms/d/e/1FAIpQLSfKTEZ3p40BnHKSemjWwP0Q2cPTwUHo_Q9QfKVxj4YvY2lwjw/formResponse',
       fields: {
-        name: 'entry.1165800437',      // 姓名
-        relation: 'entry.1545051387',  // 與新人關係
-        attend: 'entry.70708300',      // 是否出席（YES／NO）
-        adults: 'entry.1770838248',    // 參加人數
-        chairs: 'entry.2144562084',    // 兒童座椅
-        diet: 'entry.351077816',       // 飲食需求
-        message: 'entry.1628153456'    // 有話想說
+        name: 'entry.1116814967',      // 你的名字
+        relation: 'entry.527269570',   // 我們怎麼認識的呢？
+        attend: 'entry.1709389369',    // 你會來嗎？（YES／NO）
+        adults: 'entry.688790596',     // 幾個人來？
+        chairs: 'entry.1542773413',    // 兒童座椅
+        diet: 'entry.928483538',       // 有不吃的嗎？
+        message: 'entry.29770934'      // 有話想說
       }
     }
   };
