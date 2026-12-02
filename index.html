@@ -117,7 +117,7 @@
   #mobile-menu nav a span:last-child { font-size: .8125rem; letter-spacing: .2em; color: rgba(42, 55, 62, .65); }
 
   /* ───── Hero ───── */
-  #top { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: space-between; color: #fff; text-align: center; overflow: hidden; isolation: isolate; background: #6783a1; }
+  #top { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; color: #fff; text-align: center; overflow: hidden; isolation: isolate; background: #6783a1; }
   #hero-photo { position: absolute; left: 0; right: 0; top: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; object-position: 47% 0%; z-index: -2; }
   /* 直式螢幕：照片貼齊底部、保留兩人都入鏡的寬度，上方用照片天空的顏色自然延伸 */
   @media (max-aspect-ratio: 87/100) {
@@ -132,13 +132,13 @@
   .amp-script { font-family: var(--font-script); font-style: normal; font-weight: 400; font-size: 2.3em; line-height: 0; letter-spacing: 0; text-indent: 0; vertical-align: -.12em; margin: 0 .36em 0 -.04em; display: inline-block; }
   .hero-date { margin: .58rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .2rem .9rem; font-family: "EB Garamond", var(--font-display); font-style: italic; font-weight: 400; font-size: 1.25rem; letter-spacing: .07em; line-height: 1.3; font-variant-numeric: lining-nums; }
   .hero-date span + span::before { content: ""; display: inline-block; width: 1.5rem; height: 1px; background: rgba(255, 255, 255, .75); vertical-align: middle; margin-right: .9rem; }
-  .hero-bottom { width: 100%; padding: 0 var(--pad) .5rem; display: flex; flex-direction: column; align-items: center; gap: .25rem; }
+  .hero-bottom { width: 100%; margin-top: auto; padding: 0 var(--pad); display: flex; flex-direction: column; align-items: center; }
   .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 25rem); border-top: 1px solid rgba(255, 255, 255, .5); border-bottom: 1px solid rgba(255, 255, 255, .5); text-shadow: 0 1px 12px rgba(0, 0, 0, .35); }
   .countdown > div { padding: .7rem 0 .6rem; display: flex; flex-direction: column; align-items: center; gap: .1rem; }
   .countdown > div + div { border-left: 1px solid rgba(255, 255, 255, .3); }
   .countdown b { font-family: var(--font-display); font-weight: 400; font-size: 2.2rem; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
   .countdown small { font-size: .75rem; letter-spacing: .3em; text-indent: .3em; font-weight: 400; }
-  .scroll-hint { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; color: #fff; text-decoration: none; font-size: .6875rem; letter-spacing: .34em; text-indent: .34em; padding: .35rem 1.25rem; min-height: 2.75rem; }
+  .scroll-hint { margin: .25rem 0 .5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; color: #fff; text-decoration: none; font-size: .6875rem; letter-spacing: .34em; text-indent: .34em; padding: .35rem 1.25rem; min-height: 2.75rem; }
   .scroll-hint svg { height: 1.5rem; width: auto; }
   @media (max-width: 719px) { .scroll-hint span { display: none; } }
   @media (max-aspect-ratio: 87/100) {
@@ -147,13 +147,10 @@
     .countdown > div { padding: .5rem 0 .45rem; }
     .countdown b { font-size: 1.9rem; }
   }
-  /* 橫式寬螢幕：倒數計時收進中央那一欄，留出兩人碰杯的畫面 */
+  /* 橫式寬螢幕：倒數計時留在底部；螢幕偏矮時把照片往上移一點，讓碰杯的位置落在倒數計時上方 */
   @media (min-aspect-ratio: 3/2) {
-    #top { justify-content: flex-start; }
-    .hero-logo { height: clamp(6rem, min(24vh, 38.6vw - 372px), 17rem); }
-    .hero-bottom { margin-top: 1.25rem; padding-bottom: 0; }
-    .countdown { width: min(100%, 22rem); }
-    .scroll-hint { position: absolute; left: 50%; bottom: .4rem; transform: translateX(-50%); }
+    #hero-photo { object-position: 47% calc(-1 * max(0px, 48.57vw - 100vh + 152px)); }
+    .hero-logo { height: clamp(6rem, min(24vh, 38.6vw - 254px, 100vh - 9.97vw - 406px), 17rem); }
   }
   @media (prefers-reduced-motion: no-preference) {
     .scroll-hint svg { animation: bob 2.2s ease-in-out infinite; }
@@ -326,7 +323,7 @@
     <a class="nav-logo" href="#top" aria-label="回到頁首"><img class="mark-light" src="images/logo-mark.png" alt="" width="374" height="278"><img class="mark-dark" src="images/logo-mark-blue.png" alt="" width="374" height="278"></a>
     <nav class="nav-links" aria-label="主選單">
       <a href="#story">我們的故事</a>
-      <a href="#gallery">婚紗寫真</a>
+      <a href="#gallery">日常的鏡頭</a>
       <a href="#schedule">婚禮流程</a>
       <a href="#venue">交通指南</a>
       <a href="#rsvp" class="nav-cta">出席回覆</a>
@@ -346,7 +343,7 @@
   </div>
   <nav aria-label="手機選單">
     <a href="#story"><span lang="en">Our Story</span><span>我們的故事</span></a>
-    <a href="#gallery"><span lang="en">Portraits</span><span>婚紗寫真</span></a>
+    <a href="#gallery"><span lang="en">Lovers’ Gaze</span><span>日常的鏡頭</span></a>
     <a href="#schedule"><span lang="en">Schedule</span><span>婚禮流程</span></a>
     <a href="#venue"><span lang="en">Venue</span><span>交通指南</span></a>
     <a href="#rsvp"><span lang="en">RSVP</span><span>出席回覆</span></a>
@@ -375,11 +372,12 @@
       <div><b id="cd-m">–</b><small>分</small></div>
       <div><b id="cd-s">–</b><small>秒</small></div>
     </div>
-    <a class="scroll-hint" href="#story" aria-label="往下看我們的故事">
-      <span lang="en" aria-hidden="true">SCROLL</span>
-      <svg width="18" height="30" viewBox="0 0 18 30" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M9 0v28M2 21l7 7 7-7"/></svg>
-    </a>
   </div>
+
+  <a class="scroll-hint" href="#story" aria-label="往下看我們的故事">
+    <span lang="en" aria-hidden="true">SCROLL</span>
+    <svg width="18" height="30" viewBox="0 0 18 30" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M9 0v28M2 21l7 7 7-7"/></svg>
+  </a>
 </section>
 
 <!-- ═══════════ 2. 我們的故事 ═══════════ -->
@@ -400,12 +398,12 @@
       <li class="reveal">
         <div class="tl-when"><span class="tl-year">2021</span><span class="tl-season">冬・成長</span></div>
         <h3>第一次遠距就上手</h3>
-        <p>在世界各地吵架，在見面與期待見面之間成長——灣仔的後山、溫哥華的海邊，在電話和訊息裡日日聽到的日常，身處對方生活的城市也有種奇妙的熟悉感。</p>
+        <p>在世界各地吵架，在見面與期待見面之間成長——灣仔的山、溫哥華的海在我們的對話框裡交織成日常風景，初見對方的城市也有種陌生的熟悉感。</p>
       </li>
       <li class="reveal">
         <div class="tl-when"><span class="tl-year">2026</span><span class="tl-season">春・相守</span></div>
         <h3 class="en" lang="en">Yes. A thousand times yes.</h3>
-        <p>有人偷偷買了鑽戒，有人哭著點頭，回頭發現這一天是貓貓日 (2/22)，果然是貓貓有保佑。</p>
+        <p>偷偷買鑽戒，哭著點頭，回頭發現這一天是貓貓日 (2/22)，果然是貓貓有保佑，賭中億分之一的機率遇見你。</p>
       </li>
     </ol>
   </div>
@@ -414,8 +412,8 @@
   <div id="gallery" class="pt-24 md:pt-36 pb-24 md:pb-36">
     <div class="wrap flex flex-wrap items-end justify-between gap-x-8 gap-y-4 mb-8 md:mb-10 reveal">
       <div>
-        <p class="eyebrow">婚紗寫真</p>
-        <h2 class="display" lang="en">Portraits</h2>
+        <p class="eyebrow">日常的鏡頭</p>
+        <h2 class="display" lang="en">Lovers’ Gaze</h2>
       </div>
       <p class="m-0 text-sm tracking-widest text-ink/70">左右滑動瀏覽，點照片可放大</p>
     </div>
