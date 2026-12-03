@@ -177,6 +177,17 @@
   .timeline p { margin: .6rem 0 0; max-width: 30em; color: rgba(42, 55, 62, .84); }
   @media (min-width: 768px) { .timeline li { padding-left: 3rem; padding-bottom: 4.5rem; } .tl-year { font-size: 4.25rem; } .timeline li::before { top: 1.6rem; } }
 
+  /* ───── 時間軸裡的線條地圖 ───── */
+  .city-map { margin: 2rem 0 0; }
+  .city-map svg { display: block; width: 100%; max-width: 30rem; height: auto; color: var(--ink); overflow: visible; }
+  .city-map text { font-family: var(--font-body); font-size: 12px; letter-spacing: 1px; fill: currentColor; }
+  .city-map .num { font-family: var(--font-display); font-style: italic; font-size: 14px; letter-spacing: .4px; }
+
+  /* ───── 歌單 ───── */
+  #playlist[hidden] { display: none; }
+  #playlist-box iframe { display: block; width: 100%; height: 152px; border: 0; border-radius: 12px; }
+  .playlist-fallback { display: flex; align-items: center; justify-content: center; min-height: 152px; padding: 1.5rem; border-radius: 12px; text-align: center; background: #f0f4f8; color: rgba(42, 55, 62, .75); font-size: .875rem; }
+
   /* ───── 婚紗照橫向相簿 ───── */
   .g-track { position: relative; display: flex; gap: 18px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; cursor: grab; overscroll-behavior-x: contain; }
   .g-track::-webkit-scrollbar { display: none; }
@@ -263,11 +274,12 @@
   @media (min-width: 900px) { .dress { grid-template-columns: 5fr 7fr; gap: 2.5rem; margin-top: 5.5rem; align-items: end; } }
   .dress h3 { margin: .4rem 0 0; font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: 2.6rem; line-height: 1.05; }
   .dress p.note { margin: 1rem 0 0; max-width: 28em; color: rgba(42, 55, 62, .8); }
-  .swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-  .swatches figure { margin: 0; }
-  .swatches .row { display: grid; grid-template-columns: repeat(5, 1fr); height: 5.5rem; }
-  .swatches figcaption { margin-top: .6rem; font-size: .875rem; letter-spacing: .2em; display: flex; justify-content: space-between; gap: .5rem; }
-  .swatches figcaption span { font-family: var(--font-display); font-style: italic; letter-spacing: .04em; font-size: 1rem; color: rgba(42, 55, 62, .7); }
+  .swatches { display: grid; gap: 1.1rem; }
+  .swatches figure { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; }
+  .swatches .row { display: flex; gap: .6rem; }
+  .swatches .row span { width: 2.25rem; height: 2.25rem; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(42, 55, 62, .08); }
+  @media (min-width: 900px) { .swatches .row { gap: .75rem; } .swatches .row span { width: 2.5rem; height: 2.5rem; } }
+  .swatches figcaption { order: -1; min-width: 4.75rem; font-family: var(--font-display); font-style: italic; font-size: 1.375rem; letter-spacing: .03em; line-height: 1.2; color: rgba(42, 55, 62, .82); }
 
   /* ───── RSVP ───── */
   .form-card { background: var(--paper); padding: 1.75rem 1.5rem 2rem; border: 1px solid rgba(42, 55, 62, .1); }
@@ -382,6 +394,11 @@
 
 <!-- ═══════════ 2. 我們的故事 ═══════════ -->
 <section id="story" class="pt-24 md:pt-36">
+  <!-- 歌單播放器（在下方設定 spotifyPlaylist；留空就不顯示） -->
+  <div id="playlist" class="wrap mb-20 md:mb-28" hidden>
+    <div id="playlist-box" class="reveal" style="max-width:36rem;margin-inline:auto"></div>
+  </div>
+
   <div class="wrap grid gap-y-14 md:grid-cols-12 md:gap-x-10">
     <header class="md:col-span-5 md:sticky md:top-28 md:self-start reveal">
       <p class="eyebrow">我們的故事</p>
@@ -399,6 +416,27 @@
         <div class="tl-when"><span class="tl-year">2021</span><span class="tl-season">冬・成長</span></div>
         <h3>第一次遠距就上手</h3>
         <p>在世界各地吵架，在見面與期待見面之間成長——灣仔的山、溫哥華的海在我們的對話框裡交織成日常風景，初見對方的城市也有種陌生的熟悉感。</p>
+        <figure class="city-map">
+          <svg viewBox="6 10 360 142" role="img" aria-label="示意圖：兩條弧線像一隻斜飛的海鷗，台北在中間，左翼到香港 813 公里，右翼到溫哥華 9,574 公里、時差 15 小時">
+            <g fill="none" stroke="#8fb0bf" stroke-width="1" stroke-linecap="round">
+              <path d="M246 106q4.5-4 9 0t9 0 9 0"/>
+              <path d="M264 117q4.5-4 9 0t9 0 9 0"/>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="1" stroke-linecap="round">
+              <path d="M128 95Q95 66 63 122"/>
+              <path d="M128 95Q198 -8 273 42"/>
+            </g>
+            <text class="num" x="92" y="72" text-anchor="end">813 km</text>
+            <text class="num" x="184" y="70">9,574 km – 15 hrs</text>
+            <circle cx="63" cy="122" r="3.2" fill="currentColor"/>
+            <circle cx="273" cy="42" r="3.2" fill="currentColor"/>
+            <circle cx="128" cy="95" r="7.5" fill="none" stroke="#e39c5c" stroke-width="1"/>
+            <circle cx="128" cy="95" r="3.8" fill="#e39c5c"/>
+            <text x="128" y="119" text-anchor="middle">台北</text>
+            <text x="63" y="141" text-anchor="middle">香港</text>
+            <text x="282" y="46">溫哥華</text>
+          </svg>
+        </figure>
       </li>
       <li class="reveal">
         <div class="tl-when"><span class="tl-year">2026</span><span class="tl-season">春・相守</span></div>
@@ -518,16 +556,16 @@
       <div>
         <p class="eyebrow">服裝建議</p>
         <h3 lang="en">Dress Code</h3>
-        <p class="note">邀請你穿上<strong class="font-medium">米咖色系</strong>或<strong class="font-medium">藍色系</strong>的正式服裝，一起成為這天最好看的風景。</p>
+        <p class="note">邀請你穿上<strong class="font-medium">咖色系</strong>或<strong class="font-medium">藍色系</strong>的正裝，一起留下紀念吧。</p>
       </div>
       <div class="swatches" aria-hidden="true">
         <figure>
-          <div class="row"><span style="background:#f0e6d8"></span><span style="background:#dcc7ac"></span><span style="background:#c1a07c"></span><span style="background:#98734f"></span><span style="background:#6a4b33"></span></div>
-          <figcaption>米咖色系<span lang="en">Beige &amp; Coffee</span></figcaption>
+          <div class="row"><span style="background:#edd5c0"></span><span style="background:#d1a075"></span><span style="background:#aa6d3c"></span><span style="background:#7d583b"></span><span style="background:#5b4b3e"></span></div>
+          <figcaption lang="en">Browns</figcaption>
         </figure>
         <figure>
-          <div class="row"><span style="background:#dbe7ec"></span><span style="background:#a4c1ce"></span><span style="background:#6f94a6"></span><span style="background:#3f6276"></span><span style="background:#22394a"></span></div>
-          <figcaption>藍色系<span lang="en">Blues</span></figcaption>
+          <div class="row"><span style="background:#bfd1f8"></span><span style="background:#6c95ef"></span><span style="background:#1555e0"></span><span style="background:#1040a8"></span><span style="background:#0c2b6e"></span></div>
+          <figcaption lang="en">Blues</figcaption>
         </figure>
       </div>
     </div>
@@ -596,14 +634,14 @@
             </div>
 
             <fieldset class="field">
-              <legend>有不吃的嗎？</legend>
+              <legend>有吃素嗎？</legend>
               <div class="chips cols-3">
                 <label class="chip"><input type="radio" name="diet" id="diet-none" value="沒有" checked><span>沒有</span></label>
                 <label class="chip"><input type="radio" name="diet" id="diet-vegan" value="全素"><span>全素</span></label>
                 <label class="chip"><input type="radio" name="diet" id="diet-nobeef" value="不吃牛"><span>不吃牛</span></label>
               </div>
               <label class="sr-only" for="rsvp-diet-note">飲食備註</label>
-              <input class="input" id="rsvp-diet-note" name="dietNote" type="text" placeholder="同行者&amp;其他需求請在這補充 (選填)" style="margin-top:.9rem">
+              <input class="input" id="rsvp-diet-note" name="dietNote" type="text" placeholder="人數&amp;同行者需求請在這補充 (選填)" style="margin-top:.9rem">
             </fieldset>
           </div>
 
@@ -679,6 +717,9 @@
 
     // 地圖搜尋的地點
     mapQuery: '孫立人將軍官邸 臺北市南昌路一段136號',
+
+    // Spotify 歌單：貼上歌單的分享連結（例如 'https://open.spotify.com/playlist/xxxxxxxx'）。留空就不顯示歌單區塊
+    spotifyPlaylist: 'https://open.spotify.com/playlist/11FWFNLPi0RUqhfbOMvYRM',
 
     // Google 表單串接：每個欄位對應表單題目的 entry 編號。表單的題目或選項若有更動，這裡和網頁上的選項文字要一起改
     googleForm: {
@@ -968,6 +1009,27 @@
       else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
   });
+
+  /* ───── 歌單：有設定連結才顯示；預覽框架內不能嵌入外部播放器，改顯示說明 ───── */
+  var plMatch = /playlist[\/:]([A-Za-z0-9]+)/.exec(SITE.spotifyPlaylist || '');
+  if (plMatch) {
+    $('#playlist').hidden = false;
+    var plBox = $('#playlist-box'), plTop = false;
+    try { plTop = window.self === window.top; } catch (err) { plTop = false; }
+    if (plTop) {
+      var pl = document.createElement('iframe');
+      pl.title = 'Spotify 歌單';
+      pl.loading = 'lazy';
+      pl.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+      pl.src = 'https://open.spotify.com/embed/playlist/' + plMatch[1];
+      plBox.appendChild(pl);
+    } else {
+      var note = document.createElement('div');
+      note.className = 'playlist-fallback';
+      note.textContent = '網站上線後，這裡會顯示 Spotify 播放器';
+      plBox.appendChild(note);
+    }
+  }
 
   /* ───── 地圖：正式上線（非預覽框架）時嵌入 Google 地圖 ───── */
   var topLevel = false;
