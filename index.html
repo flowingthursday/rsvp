@@ -282,7 +282,7 @@
   @media (min-width: 768px) { .form-card { padding: 3rem; } }
   .field { margin: 0; padding: 0; border: 0; min-width: 0; }
   #rsvp-form > * + *, #attend-fields > * + * { margin-top: 2rem; }
-  #attend-fields[hidden] { display: none; }
+  #attend-fields[hidden], #diet-note-wrap[hidden] { display: none; }
   .label, .field legend { display: block; padding: 0; font-size: .875rem; letter-spacing: .2em; font-weight: 500; }
   .label em, .field legend em { font-style: normal; color: var(--honey-deep); margin-left: .3em; font-weight: 400; letter-spacing: .08em; }
   .input { display: block; width: 100%; margin-top: .35rem; padding: .7rem 0; min-height: 3rem; background: transparent; border: 0; border-bottom: 1px solid var(--line-strong); border-radius: 0; color: var(--ink); font: inherit; font-size: 1rem; letter-spacing: .04em; }
@@ -609,14 +609,16 @@
             </div>
 
             <fieldset class="field">
-              <legend>有吃素嗎？</legend>
+              <legend>有人吃素嗎？</legend>
               <div class="chips cols-3">
                 <label class="chip"><input type="radio" name="diet" id="diet-none" value="沒有" checked><span>沒有</span></label>
                 <label class="chip"><input type="radio" name="diet" id="diet-vegan" value="全素"><span>全素</span></label>
                 <label class="chip"><input type="radio" name="diet" id="diet-nobeef" value="不吃牛"><span>不吃牛</span></label>
               </div>
-              <label class="sr-only" for="rsvp-diet-note">飲食備註</label>
-              <input class="input" id="rsvp-diet-note" name="dietNote" type="text" placeholder="人數補充(例:全素2不牛1),選「沒有」則免填" style="margin-top:.9rem">
+              <div id="diet-note-wrap" hidden>
+                <label class="sr-only" for="rsvp-diet-note">飲食備註</label>
+                <input class="input" id="rsvp-diet-note" name="dietNote" type="text" placeholder="人數&amp;補充(例:全素2 不牛1)" style="margin-top:.9rem">
+              </div>
             </fieldset>
           </div>
 
@@ -1034,15 +1036,23 @@
     });
   });
   $$('.stepper input', form).forEach(function (input) { input.addEventListener('change', function () { clamp(input); }); });
-  $$('input[name="attend"]', form).forEach(function (r) {
-    r.addEventListener('change', function () { attendFields.hidden = checked('attend') === 'NO'; });
+  // 依目前的選項顯示或隱藏欄位（瀏覽器重新整理或返回時會保留選項，所以載入時也要同步一次）
+  var dietNoteWrap = $('#diet-note-wrap');
+  function syncFields() {
+    attendFields.hidden = checked('attend') === 'NO';
+    dietNoteWrap.hidden = checked('diet') === '沒有' || !checked('diet');
+  }
+  $$('input[name="attend"], input[name="diet"]', form).forEach(function (r) {
+    r.addEventListener('change', syncFields);
   });
+  syncFields();
+  window.addEventListener('pageshow', syncFields);
   function setErr(id, show) { $('#' + id).hidden = !show; return show; }
 
   function readForm() {
     var attending = checked('attend') === 'YES';
     $$('.stepper input', form).forEach(clamp);
-    var diet = checked('diet'), note = $('#rsvp-diet-note').value.trim();
+    var diet = checked('diet'), note = dietNoteWrap.hidden ? '' : $('#rsvp-diet-note').value.trim();
     return {
       name: $('#rsvp-name').value.trim(),
       relation: checked('relation'),
@@ -1123,6 +1133,7 @@
   $('#rsvp-edit').addEventListener('click', function () {
     thanks.hidden = true;
     form.hidden = false;
+    syncFields();
     $('#rsvp-name').focus();
   });
 })();
